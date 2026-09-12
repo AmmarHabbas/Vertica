@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>فيرتيكا | صناعة محلية ... نكهة عالمية</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&amp;family=Plus+Jakarta+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              green: "#009245",
+              lime: "#85D61A",
+              darkGreen: "#005a2b",
+              citrus: "#FDB813",
+              berry: "#E63946",
+              mango: "#FF7700",
+              espresso: "#301B0F",
+              coffee: "#4A2C1D",
+              cream: "#FFF9F2",
+              softMint: "#EDFBF0"
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+            display: ['Cairo', 'Plus Jakarta Sans', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+<style>
+    body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+    }
+    .sunburst-bg {
+      background: radial-gradient(circle at center, #00A651 0%, #007A37 60%, #004D22 100%);
+      position: relative;
+    }
+    .sunburst-rays {
+      background: repeating-conic-gradient(
+        from 0deg,
+        rgba(255, 255, 255, 0.08) 0deg 10deg,
+        transparent 10deg 20deg
+      );
+    }
+    .floating-sticker {
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15), 0 15px 25px rgba(0,0,0,0.1);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .floating-sticker:hover {
+      transform: translateY(-4px) rotate(-3deg);
+      box-shadow: 0 12px 0 rgba(0, 0, 0, 0.2), 0 20px 30px rgba(0,0,0,0.15);
+    }
+    .bubble-pattern {
+      background-image: radial-gradient(circle, rgba(255,255,255,0.2) 2px, transparent 3px), radial-gradient(circle, rgba(255,255,255,0.15) 4px, transparent 5px);
+      background-size: 36px 36px, 60px 60px;
+      background-position: 0 0, 18px 18px;
+    }
+  
+/* =========================================================
+   VERTIKA MOTION SYSTEM — premium scroll & micro-interactions
+   ========================================================= */
+html { scroll-behavior: smooth; }
+body { overflow-x: hidden; }
+
+@keyframes vertika-rays-rotate {
+  from { transform: rotate(0deg) scale(1.08); }
+  to   { transform: rotate(360deg) scale(1.08); }
+}
+@keyframes vertika-hero-float {
+  0%,100% { transform: translate3d(0,0,0) rotate(-1deg); }
+  50% { transform: translate3d(0,-16px,0) rotate(1deg); }
+}
+@keyframes vertika-product-spin {
+  0% { transform: rotateY(-10deg) rotateZ(-2deg) translateY(0); }
+  50% { transform: rotateY(10deg) rotateZ(2deg) translateY(-7px); }
+  100% { transform: rotateY(-10deg) rotateZ(-2deg) translateY(0); }
+}
+@keyframes vertika-orbit {
+  from { transform: rotate(0deg) translateX(5px) rotate(0deg); }
+  to { transform: rotate(360deg) translateX(5px) rotate(-360deg); }
+}
+@keyframes vertika-pulse-glow {
+  0%,100% { opacity:.35; transform:scale(.94); }
+  50% { opacity:.7; transform:scale(1.06); }
+}
+@keyframes vertika-shimmer {
+  0% { transform:translateX(-120%); }
+  100% { transform:translateX(120%); }
+}
+@keyframes vertika-bob {
+  0%,100% { transform:translateY(0) rotate(0deg); }
+  50% { transform:translateY(-9px) rotate(2deg); }
+}
+
+/* Hero: the white rays rotate continuously while staying subtle */
+#hero .sunburst-rays {
+  transform-origin:center;
+  animation: vertika-rays-rotate 34s linear infinite;
+  will-change:transform;
+}
+#hero .bubble-pattern {
+  animation: vertika-orbit 42s linear infinite;
+}
+#hero > .max-w-7xl {
+  perspective:1200px;
+}
+#hero .lg\:col-span-5 .relative.z-10 {
+  animation: vertika-hero-float 6s ease-in-out infinite;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+#hero .lg\:col-span-5 .relative.z-10::after {
+  content:"";
+  position:absolute;
+  inset:8%;
+  border-radius:40px;
+  background:linear-gradient(120deg,transparent 20%,rgba(255,255,255,.24) 48%,transparent 65%);
+  transform:translateX(-120%);
+  animation:vertika-shimmer 5s ease-in-out infinite;
+  pointer-events:none;
+  overflow:hidden;
+}
+#hero .lg\:col-span-5 img {
+  animation:vertika-product-spin 8s ease-in-out infinite;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+#hero .lg\:col-span-5 > .absolute {
+  animation:vertika-pulse-glow 4s ease-in-out infinite;
+}
+
+/* Floating hero badges */
+#hero .floating-sticker:nth-of-type(1) { animation:vertika-bob 4.2s ease-in-out infinite; }
+#hero .floating-sticker:nth-of-type(2) { animation:vertika-bob 5s ease-in-out .6s infinite; }
+#hero .floating-sticker:nth-of-type(3) { animation:vertika-bob 4.7s ease-in-out 1s infinite; }
+
+/* Universal scroll reveal */
+[data-reveal] {
+  opacity:0;
+  transform:translate3d(0,48px,0) scale(.985);
+  transition:
+    opacity .85s cubic-bezier(.22,1,.36,1),
+    transform .95s cubic-bezier(.22,1,.36,1);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform;
+}
+[data-reveal="left"] { transform:translate3d(-70px,20px,0) scale(.985); }
+[data-reveal="right"] { transform:translate3d(70px,20px,0) scale(.985); }
+[data-reveal="scale"] { transform:scale(.86) rotate(-2deg); }
+[data-reveal].is-visible {
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1) rotate(0);
+}
+
+/* Product cards: richer entrance + hover lift */
+.product-motion {
+  opacity:0;
+  transform:translate3d(0,60px,0) scale(.94) rotateX(5deg);
+  transition:
+    opacity .8s cubic-bezier(.22,1,.36,1),
+    transform .9s cubic-bezier(.22,1,.36,1),
+    box-shadow .35s ease;
+  transition-delay:var(--product-delay,0ms);
+  transform-origin:center bottom;
+  will-change:transform,opacity;
+}
+.product-motion.is-visible {
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1) rotateX(0);
+}
+.product-motion:hover {
+  transform:translate3d(0,-14px,0) scale(1.015) rotateX(0) !important;
+}
+.product-motion img {
+  transition:transform .7s cubic-bezier(.22,1,.36,1), filter .5s ease;
+  will-change:transform;
+}
+.product-motion:hover img {
+  transform:translateY(-10px) scale(1.08) rotate(-3deg);
+  filter:drop-shadow(0 20px 30px rgba(0,0,0,.24));
+}
+.product-motion .product-media-shine {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+}
+.product-motion .product-media-shine::after {
+  content:"";
+  position:absolute;
+  top:-20%;
+  left:-80%;
+  width:45%;
+  height:140%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
+  transform:skewX(-18deg);
+  transition:left .8s ease;
+}
+.product-motion:hover .product-media-shine::after { left:135%; }
+
+/* Buttons and interactive elements */
+a, button { -webkit-tap-highlight-color:transparent; }
+main a:not([href^="#"]) { position:relative; }
+main a[href^="#"] { transition:transform .25s ease, filter .25s ease, box-shadow .25s ease, background-color .25s ease; }
+main a[href^="#"]:hover { filter:saturate(1.08); }
+main a[href^="#"]:active { transform:translateY(2px) scale(.985); }
+
+/* Ambient decorative motion */
+section > .absolute { transition:transform .3s ease-out; }
+#values [class*="rounded-[28px]"] {
+  transition:transform .4s cubic-bezier(.22,1,.36,1), box-shadow .4s ease, border-color .4s ease;
+}
+#values [class*="rounded-[28px]"]:hover {
+  transform:translateY(-10px);
+  box-shadow:0 22px 45px -18px rgba(17,24,22,.20);
+}
+
+/* Image tilt */
+[data-tilt] { transform-style:preserve-3d; transition:transform .2s ease-out; }
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  *, *::before, *::after {
+    animation-duration:.01ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.01ms !important;
+  }
+  [data-reveal], .product-motion { opacity:1 !important; transform:none !important; }
+}
+
+/* Mobile performance / sizing */
+@media (max-width:767px) {
+  #hero .lg\:col-span-5 .relative.z-10 { animation-duration:7s; }
+  #hero .lg\:col-span-5 img { animation-duration:9s; }
+  [data-reveal] { transform:translate3d(0,28px,0) scale(.99); }
+  [data-reveal="left"], [data-reveal="right"] { transform:translate3d(0,28px,0) scale(.99); }
+  .product-motion { transform:translate3d(0,35px,0) scale(.97); }
+  .product-motion:hover { transform:translate3d(0,-6px,0) scale(1.01) !important; }
+}
+
+  
+
+/* =========================================================
+   MOBILE RESPONSIVE SYSTEM + DRAWER
+   ========================================================= */
+@media (max-width: 1023px) {
+  html, body { width:100%; max-width:100%; overflow-x:hidden; }
+  body { min-width:0; }
+  main { width:100%; max-width:100%; overflow:hidden; }
+  section { max-width:100%; overflow:hidden; }
+  img, svg, video, canvas { max-width:100%; }
+  .max-w-7xl { width:100%; }
+}
+
+@media (max-width: 767px) {
+  header#site-header { height:72px; }
+  header#site-header > div { height:72px; }
+  main { padding-top:72px !important; }
+  #hero { padding-top:3.5rem !important; padding-bottom:4.5rem !important; }
+  #hero .max-w-7xl { padding-left:1rem; padding-right:1rem; }
+  #hero h1 { font-size:clamp(2.45rem, 11vw, 3.6rem); line-height:1.12; word-break:normal; }
+  #hero p { font-size:1rem; line-height:1.9; }
+  #hero .lg\\:col-span-5 .relative.z-10 { max-width:20rem; }
+  #hero .lg\\:col-span-5 img { max-width:13rem; height:auto; max-height:18rem; }
+  #hero .floating-sticker { max-width:44%; white-space:normal; text-align:center; }
+  #hero .floating-sticker:nth-of-type(2) { left:-.5rem; }
+  #hero .floating-sticker:nth-of-type(3) { right:-.25rem; }
+  #hero .grid.grid-cols-3 > div { min-width:0; padding:.75rem .35rem; }
+  #hero .grid.grid-cols-3 span:first-child { font-size:1.45rem; }
+  #hero .grid.grid-cols-3 span:last-child { font-size:.68rem; line-height:1.35; }
+
+  section.py-20 { padding-top:4rem; padding-bottom:4rem; }
+  section.py-16 { padding-top:3.5rem; padding-bottom:3.5rem; }
+  section h2 { font-size:clamp(2rem, 9vw, 3rem); line-height:1.2; }
+  section p { max-width:100%; }
+
+  /* Prevent decorative stickers and cards from creating horizontal overflow */
+  .absolute { max-width:100%; }
+  .overflow-hidden { overflow:hidden !important; }
+
+  /* Stack CTA buttons comfortably */
+  #hero .flex.flex-wrap,
+  #contact .flex.flex-wrap { width:100%; }
+  #hero .flex.flex-wrap > a { width:100%; justify-content:center; }
+
+  /* Product cards become touch-friendly */
+  #flavors .grid { gap:1rem; }
+  #flavors .product-motion { width:100%; min-width:0; padding:1rem; border-radius:1.5rem; }
+  #flavors .product-motion .h-64 { height:15.5rem; }
+  #flavors .product-motion img { max-height:14rem; }
+
+  /* Quality section */
+  #inside-vertika .grid { gap:2rem; }
+  #inside-vertika .w-72 { width:min(18rem,82vw); }
+
+  /* About image */
+  #about-vertika img { height:18rem !important; }
+  #about-vertika .absolute.bottom-6 { left:.75rem; right:.75rem; bottom:.75rem; padding:.9rem; }
+  #about-vertika .absolute.bottom-6 h4 { font-size:.9rem; line-height:1.5; }
+
+  /* Contact cards */
+  #contact [class*="rounded-[28px]"] { min-width:0; }
+  #contact a[href^="tel:"] { max-width:100%; font-size:1rem; }
+}
+
+/* Drawer open state */
+#mobile-drawer.is-open { transform:translateX(0); }
+#mobile-drawer-overlay.is-open { opacity:1; pointer-events:auto; }
+body.drawer-open { overflow:hidden !important; touch-action:none; }
+#mobile-drawer .mobile-drawer-link { -webkit-tap-highlight-color:transparent; }
+#mobile-drawer .mobile-drawer-link:active { transform:scale(.985); }
+@media (min-width:1024px) {
+  #mobile-drawer, #mobile-drawer-overlay, #mobile-menu-button { display:none !important; }
+}
+@media (max-width:380px) {
+  header#site-header .group > div:nth-child(2) { display:none; }
+  #mobile-menu-button { width:42px; height:42px; }
+  #hero .grid.grid-cols-3 { gap:.4rem; }
+}
+
+</style>
+</head>
+<body class="bg-[#F8FAF6] text-[#1E2721] antialiased selection:bg-brand-lime selection:text-brand-darkGreen">
+<!-- ==================== HEADER (Responsive Desktop + Mobile Drawer) ==================== -->
+<header class="fixed top-0 w-full z-50 transition-all duration-300 backdrop-blur-md bg-white/90 border-b border-black/5" id="site-header">
+<div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-3">
+<!-- Brand Logo -->
+<a class="flex items-center gap-2 sm:gap-3 group min-w-0" href="#hero" aria-label="Vertika">
+<div class="h-11 sm:h-12 px-2 sm:px-3 py-1 bg-white rounded-xl sm:rounded-2xl shadow-sm border border-black/5 flex items-center justify-center group-hover:scale-105 transition-transform shrink-0">
+<img alt="Vertika Logo" class="h-7 sm:h-8 w-auto max-w-[86px] object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGM6w3e9Jm16ekb_9E9aY5iZ_lWwdrckzXWsIs-51_JfBGSXcpwVaDoNM-H_F8PSDesoQ_okm3ja5OI2IGcCqE4Kr0XASJld-U5HdJObnNcogzPESR_HG6XLiJFaTgBRyQHZ2P7GQ8Lcc6PwjjA2bgroY7NhireYL12h3kELMiu7vMQXIOtM9EL6dx2p28jBp9S4H9qndmkZqHwKxcgCSyrbUb-q5_c2Gk3IrqRWcfiyPdVAnwoFUZT8FYpHH4SDQS_A"/>
+</div>
+<div class="hidden xs:flex flex-col min-w-0">
+<span class="font-black text-xl sm:text-2xl tracking-tighter text-brand-darkGreen leading-none">VERTIKA</span>
+<span class="text-[8px] sm:text-[10px] font-extrabold text-brand-lime bg-brand-darkGreen px-1.5 sm:px-2 py-0.5 rounded-full mt-0.5 inline-block w-max max-w-full truncate">صناعة محلية · نكهة عالمية</span>
+</div>
+</a>
+
+<!-- Desktop Navigation -->
+<nav class="hidden lg:flex items-center bg-[#F0F5ED] p-1.5 rounded-full border border-black/5">
+<a class="px-5 py-2 rounded-full font-bold text-sm bg-brand-green text-white shadow-sm transition-all" href="#hero">الرئيسية</a>
+<a class="px-5 py-2 rounded-full font-bold text-sm text-neutral-700 hover:text-brand-green transition-colors" href="#about-vertika">من نحن</a>
+<a class="px-5 py-2 rounded-full font-bold text-sm text-neutral-700 hover:text-brand-green transition-colors" href="#flavors">تشكيلة النكهات</a>
+<a class="px-5 py-2 rounded-full font-bold text-sm text-neutral-700 hover:text-brand-green transition-colors" href="#inside-vertika">سر الجودة</a>
+<a class="px-5 py-2 rounded-full font-bold text-sm text-neutral-700 hover:text-brand-green transition-colors" href="#values">قيمنا</a>
+<a class="px-5 py-2 rounded-full font-bold text-sm text-neutral-700 hover:text-brand-green transition-colors" href="#contact">التوزيع والتواصل</a>
+</nav>
+
+<!-- Desktop Actions -->
+<div class="hidden lg:flex items-center gap-3 shrink-0">
+<div class="flex items-center bg-[#ECEEE8] p-1 rounded-full text-xs font-bold">
+<span class="px-3 py-1 bg-white rounded-full shadow-sm text-brand-darkGreen">العربية</span>
+<span class="px-3 py-1 text-neutral-500 hover:text-black cursor-pointer">EN</span>
+</div>
+<a class="px-6 py-2.5 bg-brand-lime hover:bg-[#97F022] text-brand-darkGreen font-black text-sm rounded-full shadow-[0_4px_0_#005a2b] active:translate-y-1 active:shadow-none transition-all flex items-center gap-1.5" href="#contact">
+<span>طلب وكالة</span>
+<span class="material-symbols-outlined text-[18px]">handshake</span>
+</a>
+</div>
+
+<!-- Mobile Menu Button -->
+<button id="mobile-menu-button" type="button" class="lg:hidden shrink-0 w-11 h-11 rounded-xl bg-brand-darkGreen text-white flex items-center justify-center shadow-[0_4px_0_#003d1e] active:translate-y-1 active:shadow-none transition-all" aria-label="فتح القائمة" aria-expanded="false" aria-controls="mobile-drawer">
+<span class="material-symbols-outlined text-[25px]" id="mobile-menu-icon">menu</span>
+</button>
+</div>
+</header>
+
+<!-- ==================== MOBILE DRAWER ==================== -->
+<div id="mobile-drawer-overlay" class="fixed inset-0 z-[60] bg-black/45 backdrop-blur-[2px] opacity-0 pointer-events-none transition-opacity duration-300 lg:hidden" aria-hidden="true"></div>
+<aside id="mobile-drawer" class="fixed top-0 right-0 z-[70] h-[100dvh] w-[min(88vw,390px)] bg-white shadow-[-20px_0_60px_rgba(0,0,0,.18)] translate-x-full transition-transform duration-400 ease-out lg:hidden overflow-y-auto overscroll-contain" aria-hidden="true">
+<div class="min-h-full flex flex-col">
+<div class="h-20 px-5 flex items-center justify-between border-b border-black/5 sticky top-0 bg-white/95 backdrop-blur-md z-10">
+<span class="font-black text-xl text-brand-darkGreen">قائمة فيرتيكا</span>
+<button id="mobile-menu-close" type="button" class="w-10 h-10 rounded-full bg-[#F0F5ED] text-brand-darkGreen flex items-center justify-center" aria-label="إغلاق القائمة">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+
+<nav class="p-5 flex flex-col gap-2" aria-label="القائمة الرئيسية">
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl bg-brand-softMint text-brand-darkGreen font-black text-base" href="#hero">
+<span>الرئيسية</span><span class="material-symbols-outlined text-[20px] transition-transform group-hover:-translate-x-1">home</span>
+</a>
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl text-neutral-800 hover:bg-[#F0F5ED] font-bold text-base transition-colors" href="#about-vertika">
+<span>من نحن</span><span class="material-symbols-outlined text-[20px]">groups</span>
+</a>
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl text-neutral-800 hover:bg-[#F0F5ED] font-bold text-base transition-colors" href="#flavors">
+<span>تشكيلة النكهات</span><span class="material-symbols-outlined text-[20px]">local_drink</span>
+</a>
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl text-neutral-800 hover:bg-[#F0F5ED] font-bold text-base transition-colors" href="#inside-vertika">
+<span>سر الجودة</span><span class="material-symbols-outlined text-[20px]">verified</span>
+</a>
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl text-neutral-800 hover:bg-[#F0F5ED] font-bold text-base transition-colors" href="#values">
+<span>قيمنا</span><span class="material-symbols-outlined text-[20px]">favorite</span>
+</a>
+<a class="mobile-drawer-link group flex items-center justify-between px-4 py-4 rounded-2xl text-neutral-800 hover:bg-[#F0F5ED] font-bold text-base transition-colors" href="#contact">
+<span>التوزيع والتواصل</span><span class="material-symbols-outlined text-[20px]">handshake</span>
+</a>
+</nav>
+
+<div class="mt-auto p-5 pt-2">
+<div class="rounded-3xl bg-brand-darkGreen p-5 text-white overflow-hidden relative">
+<div class="absolute -left-8 -bottom-8 w-28 h-28 rounded-full bg-brand-lime/20"></div>
+<div class="relative z-10">
+<span class="text-xs font-bold text-brand-lime">شراكة وتوزيع</span>
+<h3 class="font-black text-lg mt-1 mb-4">ابدأ شراكتك مع فيرتيكا</h3>
+<a href="#contact" class="mobile-drawer-link inline-flex items-center justify-center gap-2 w-full py-3 rounded-full bg-brand-lime text-brand-darkGreen font-black text-sm">
+طلب وكالة <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+</a>
+</div>
+</div>
+<div class="flex items-center justify-center gap-2 bg-[#ECEEE8] p-1 rounded-full text-xs font-bold mt-4">
+<span class="flex-1 text-center px-3 py-2 bg-white rounded-full shadow-sm text-brand-darkGreen">العربية</span>
+<span class="flex-1 text-center px-3 py-2 text-neutral-500">EN</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="pt-20">
+<!-- ==================== 01. HERO SECTION (Sayian "SIP & UPLIFT" Style) ==================== -->
+<section class="sunburst-bg text-white relative overflow-hidden py-16 lg:py-28" id="hero">
+<!-- Sunburst Rays Layer -->
+<div class="absolute inset-0 sunburst-rays opacity-90 pointer-events-none"></div>
+<!-- Ambient bubble texture -->
+<div class="absolute inset-0 bubble-pattern opacity-30 pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Hero Text -->
+<div class="lg:col-span-7 flex flex-col items-start text-right">
+<div class="inline-flex items-center gap-2 bg-brand-lime text-brand-darkGreen font-black text-xs md:text-sm px-4 py-1.5 rounded-full shadow-[0_3px_0_rgba(0,0,0,0.2)] mb-6 transform -rotate-1">
+<span class="material-symbols-outlined text-base">bolt</span>
+<span>انتعاش يروي الحواس بلا حدود!</span>
+</div>
+<h1 class="text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight leading-[1.08] mb-6 uppercase">
+               انتعش <br/>
+<span class="text-brand-lime drop-shadow-[0_4px_12px_rgba(0,0,0,0.35)]">عالم المذاق الأصيل!</span>
+</h1>
+<p class="text-lg md:text-xl text-emerald-100 font-semibold max-w-xl mb-8 leading-relaxed">
+              رواد صناعة وتطوير مساحيق ومشروبات الانتعاش الساخنة والباردة في الشرق الأوسط. نبتكر تجارب ذوقية استثنائية تعانق شغف الجيل الجديد مع المحافظة على أعلى معايير الجودة والتغذية المثالية.
+            </p>
+<!-- CTA Buttons (Sayian Pill Style) -->
+<div class="flex flex-wrap items-center gap-4">
+<a class="px-8 py-4 rounded-full bg-white text-brand-darkGreen font-black text-lg shadow-[0_6px_0_#A1E834] hover:-translate-y-1 hover:shadow-[0_9px_0_#A1E834] active:translate-y-1 active:shadow-none transition-all flex items-center gap-2" href="#flavors">
+<span>استكشف النكهات</span>
+<span class="material-symbols-outlined rtl:rotate-180 font-bold">arrow_forward</span>
+</a>
+<a class="px-7 py-4 rounded-full bg-black/25 hover:bg-black/40 text-white font-bold text-base backdrop-blur-sm border border-white/20 transition-all" href="#about-vertika">
+                قصة فيرتيكا
+              </a>
+</div>
+<!-- Sayian-Style Metric Badges / Tickers -->
+<div class="grid grid-cols-3 gap-3 sm:gap-6 mt-12 w-full max-w-lg">
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center">
+<span class="block text-3xl sm:text-4xl font-black text-brand-lime">100%</span>
+<span class="text-xs sm:text-sm font-bold text-white/90">مكونات نقية</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center">
+<span class="block text-3xl sm:text-4xl font-black text-brand-citrus">+20</span>
+<span class="text-xs sm:text-sm font-bold text-white/90">صنف ساخن وبارد</span>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/15 text-center">
+<span class="block text-3xl sm:text-4xl font-black text-white">إقليمي</span>
+<span class="text-xs sm:text-sm font-bold text-white/90">دمشق &amp; دبي</span>
+</div>
+</div>
+</div>
+<!-- Hero Product Composite with Sayian Floating Badges -->
+<div class="lg:col-span-5 relative flex justify-center items-center">
+<!-- Radiant circular glow -->
+<div class="w-80 h-80 sm:w-96 sm:h-96 rounded-full bg-brand-lime/30 blur-3xl absolute"></div>
+<!-- Main Can / Beverage Showcase Container -->
+<div class="relative z-10 w-full max-w-sm aspect-[4/5] bg-gradient-to-b from-white/15 to-white/5 rounded-[40px] border-2 border-white/30 p-6 flex flex-col items-center justify-between backdrop-blur-md shadow-2xl">
+<!-- Floating Pill Badge 1 (Top Left) -->
+<div class="absolute -top-4 -right-4 bg-brand-citrus text-black font-black text-xs sm:text-sm px-4 py-2 rounded-full floating-sticker border-2 border-white flex items-center gap-1.5 rotate-6">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>صناعة محلية</span>
+</div>
+<!-- Floating Pill Badge 2 (Mid Left) -->
+<div class="absolute top-1/3 -left-6 bg-brand-lime text-brand-darkGreen font-black text-xs sm:text-sm px-4 py-2 rounded-full floating-sticker border-2 border-white flex items-center gap-1 -rotate-12">
+<span class="material-symbols-outlined text-[18px]">spa</span>
+<span>فيتامين C عالي</span>
+</div>
+<!-- Floating Pill Badge 3 (Bottom Right) -->
+<div class="absolute -bottom-5 right-2 bg-brand-berry text-white font-black text-xs sm:text-sm px-4 py-2 rounded-full floating-sticker border-2 border-white flex items-center gap-1.5 rotate-3">
+<span class="material-symbols-outlined text-[18px]">favorite</span>
+<span>حبيبات فاكهة حقيقية</span>
+</div>
+<!-- Center Graphic Pack -->
+<div class="flex-1 flex flex-col items-center justify-center relative w-full"><img alt="مشروب جوافة فيرتيكا فلوت" class="w-56 sm:w-64 h-72 sm:h-80 object-contain drop-shadow-[0_20px_40px_rgba(0,0,0,0.45)] hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkSiLLsNUFgPKkLwXVDa22vyJOjX4oY5-fiUYclrpuY_fUTUsSIgKARvdU1JYdUNm8a4qlUzE2fS_xSEeRqQPh4QA2jysOWqENqMIGr3Ls3qoMubhyko38Hr15mmYEIjt75Ht94VZCJ9PmIu8m5bnLpEbxZ4BdJAKpPNo9IurVtMl45Jv7qGuNv3OjClq3s7dvcLyC18kZRqXyB5BwNiVvdV5bDNzbpbs9P3SMksUVIfK6i5m2-HnU"/></div>
+<div class="text-center pt-3">
+<span class="text-xs font-black tracking-widest text-emerald-100 uppercase">نكهة عالمية تروي شغفك</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Wavy Bottom SVG Divider to next bright section -->
+<div class="w-full overflow-hidden leading-none mt-12 -mb-1">
+<svg class="relative block w-full h-12 text-brand-lime" preserveaspectratio="none" viewbox="0 0 1200 120">
+<path d="M0,0 C150,90 350,-40 500,45 C650,130 900,10 1200,60 L1200,120 L0,120 Z" fill="currentColor"></path>
+</svg>
+</div>
+</section>
+<!-- ==================== 02. FLAVOR THAT WOW'S (Sayian Split Lime Banner) ==================== -->
+<section class="bg-brand-lime text-brand-darkGreen py-16 sm:py-24 relative overflow-hidden">
+<!-- Decorative background splash elements -->
+<div class="absolute top-4 right-10 w-24 h-24 rounded-full bg-white/20 blur-xl"></div>
+<div class="absolute bottom-6 left-12 w-40 h-40 rounded-full bg-white/25 blur-2xl"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+<!-- Product Showcase with Sticker Pills -->
+<div class="lg:col-span-6 flex items-center justify-center relative order-2 lg:order-1">
+<div class="relative w-full max-w-md aspect-square rounded-[36px] bg-white/40 border-4 border-white p-8 flex items-center justify-center shadow-xl">
+<!-- Floating stickers around the product like Sayian Drinks -->
+<div class="absolute top-4 right-4 bg-brand-darkGreen text-white font-black text-xs px-4 py-2 rounded-full border-2 border-white shadow-md -rotate-6">
+                0% مواد حافظة
+              </div>
+<div class="absolute top-1/2 -right-4 bg-[#FF4747] text-white font-black text-xs px-3.5 py-2 rounded-full border-2 border-white shadow-md rotate-12">
+                سكر متوازن
+              </div>
+<div class="absolute bottom-4 right-10 bg-brand-citrus text-black font-black text-xs px-4 py-2 rounded-full border-2 border-white shadow-md 6">
+                فيتامين C مركز
+              </div>
+<div class="absolute top-8 left-4 bg-white text-brand-darkGreen font-black text-xs px-4 py-2 rounded-full border-2 border-brand-darkGreen shadow-md rotate-3">
+                جودة معتمدة
+              </div>
+<div class="absolute bottom-8 -left-4 bg-brand-espresso text-white font-black text-xs px-4 py-2 rounded-full border-2 border-white shadow-md -rotate-12">
+                بن صافي 100%
+              </div>
+<!-- Product Graphic -->
+<div class="text-center"><div class="flex items-center justify-center p-2"><img alt="فيرتيكا كافيه لاتيه" class="h-64 sm:h-72 object-contain drop-shadow-[0_15px_25px_rgba(0,0,0,0.35)] -rotate-12 hover:rotate-0 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWmPRtqpW7-Km6Ob-EVvZidCS0SgrmGtIZWXImXx7SLyNYIJx41DxLiVOvtT58qizeOx0rDC-0xTs1pCvyiur1YPKPhrIfCLoLUiL0ORKvKhRe7aRnZgZ_dsVnHgJVuics_aa7LfMhxnC3e99mZLiqsp_ZkTCIsSqpCbWez2xSMOiQJ26HX338sSXXeboEXbVARSz2cgue4v5HtNTZpUzS821aPTQMyKsS-1ozmo6rCxzwaU_GkNQl"/></div></div>
+</div>
+</div>
+<!-- Text block: "طعم يبهرك!" -->
+<div class="lg:col-span-6 flex flex-col items-start text-right order-1 lg:order-2">
+<span class="bg-brand-darkGreen text-brand-lime font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4">
+              طعم يبهرك! · FLAVOR THAT WOWS!
+            </span>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black text-brand-darkGreen tracking-tight leading-tight mb-6">
+              نكهة تصنع الفارق <br/>في كل لحظة من يومك!
+            </h2>
+<p class="text-lg font-bold text-brand-darkGreen/85 leading-relaxed mb-8 max-w-xl">
+              من عصائر الجوافة المنعشة بحبيبات الفاكهة الطازجة إلى مساحيق المانجو الغنية بفيتامين C وخلطات القهوة سريعة التحضير ذات الرغوة الغنية؛ نقدم توليفة تحاكي أحدث معايير المشروبات العصرية بجودة ومصداقية لا تقبل المساومة.
+            </p>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-3.5 rounded-full bg-brand-darkGreen hover:bg-black text-white font-black text-base shadow-[0_4px_0_rgba(0,0,0,0.3)] transition-all" href="#flavors">
+                تصفح تشكيلة النكهات
+              </a>
+<a class="px-8 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-brand-darkGreen font-black text-base shadow-sm transition-all" href="#contact">
+                استفسار الموزعين
+              </a>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 03. THE VERTIKA FLAVORS (Sayian Red/Orange Card Showcase) ==================== -->
+<section class="bg-[#FF4A3D] text-white py-20 lg:py-28 relative overflow-hidden" id="flavors">
+<!-- Background subtle graphics -->
+<div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-white/10 blur-3xl pointer-events-none"></div>
+<div class="absolute bottom-0 left-0 w-80 h-80 rounded-full bg-black/10 blur-2xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<!-- Section Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+<div>
+<span class="text-brand-citrus font-black text-xs sm:text-sm tracking-widest uppercase bg-black/20 px-4 py-1.5 rounded-full inline-block mb-3">
+              تشكيلة نكهات فيرتيكا · THE VERTIKA FLAVORS
+            </span>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-none">
+              اختر نكهتك المفضلة
+            </h2>
+</div>
+<p class="text-white/80 font-bold max-w-md text-base leading-relaxed">
+            مشروبات باردة منعشة بحبيبات الفاكهة ومشروبات ساخنة سريعة التحضير بقوام مخملي لا يقاوم.
+          </p>
+</div>
+<!-- 4 Bold Color-Blocked Product Cards (Sayian Flavor Grid) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+<!-- Product 1: Guava Float -->
+<div class="bg-white rounded-[32px] p-6 text-neutral-900 flex flex-col justify-between shadow-2xl hover:-translate-y-2 transition-all duration-300 relative group product-motion border-4 border-white">
+<div class="absolute top-4 right-4 bg-brand-green text-white font-black text-[11px] px-3 py-1 rounded-full uppercase">
+              بارد · فلوت
+            </div>
+<div class="h-64 rounded-2xl bg-gradient-to-b from-[#E8F8EE] to-[#C9F3D8] flex items-center justify-center p-4 relative overflow-hidden my-4 group-hover:shadow-inner transition-all"><div class="product-media-shine"></div><img alt="جوافة فيرتيكا فلوت" class="h-56 w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0-YQTGW-TfalkOlklVx3krmDJzaVr-7eWT9IFl5rQZ0rhYLahukycPsvROJStkqc2oPo2uqTODwbcYsMVLxVC1QGEHxipDij2ouRHXlhswnKNArIP5uWcPF0FtfaJXN2fzEY1VqnUG0G2I8eZxL0UCHc1o5UMY7eMWSFBFNFULNJRD6lQ-3ZtpjzQ0rzIGTurk19LVGamhvC31QAoF-r9PD1J6bn0H02riXWCnXCIFv16HCvajSmK"/></div>
+<div>
+<span class="text-xs font-black text-brand-green uppercase tracking-wider">عبوة 240 مل معدنية</span>
+<h4 class="text-2xl font-black text-neutral-900 mt-1 mb-2">جوافة فيرتيكا فلوت</h4>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed mb-6">
+                عصير الجوافة اللذيذ مع لب وقطع الفاكهة الطبيعية. رج العبوة واستمتع بأقصى درجات الانتعاش الاستوائي.
+              </p>
+</div>
+<a class="w-full py-3 rounded-full bg-neutral-900 hover:bg-brand-green text-white font-black text-sm text-center transition-colors shadow-md" href="#contact">
+              عرض المواصفات
+            </a>
+</div>
+<!-- Product 2: Mango Instant Powder -->
+<div class="bg-white rounded-[32px] p-6 text-neutral-900 flex flex-col justify-between shadow-2xl hover:-translate-y-2 transition-all duration-300 relative group product-motion border-4 border-white">
+<div class="absolute top-4 right-4 bg-brand-mango text-white font-black text-[11px] px-3 py-1 rounded-full uppercase">
+              مسحوق عصير
+            </div>
+<div class="h-64 rounded-2xl bg-gradient-to-b from-[#FFF3E0] to-[#FFE0B2] flex items-center justify-center p-4 relative overflow-hidden my-4"><div class="product-media-shine"></div><img alt="مسحوق عصير مانجو فيرتيكا" class="h-56 w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDftP0xWT_rgJ4EorDnEiSi1idbzhX0L-NnXhwyE4IEwI1SUqs-VeRTzaVvJ3w5zoHa8Oen5tnjw6FwT4eJ2lEvfWhrxkp24L4kFTGt5LDqwvXwPiK7sVGnIt1rN98RznOEYYQVAvd_pIT2_0Z4yDzZkz_LM33XYYrTZIItzzW1meq0wu7x4pgNJXA2xoS1SWc2oIEqofX2qovch1Df5neZIsfvXlIJb5-5z2zJWEt3nksYVKmtOmvn"/></div>
+<div>
+<span class="text-xs font-black text-brand-mango uppercase tracking-wider">علبة عائلية 12 ظرف × 1 لتر</span>
+<h4 class="text-2xl font-black text-neutral-900 mt-1 mb-2">مسحوق المانجو الفاخر</h4>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed mb-6">
+                كل ظرف يحضر لتراً كاملاً من عصير المانجو الغني، مدعم بفيتامين C لتعزيز مناعتك وطاقتك اليومية.
+              </p>
+</div>
+<a class="w-full py-3 rounded-full bg-neutral-900 hover:bg-brand-mango text-white font-black text-sm text-center transition-colors shadow-md" href="#contact">
+              عرض المواصفات
+            </a>
+</div><div class="bg-white rounded-[32px] p-6 text-neutral-900 flex flex-col justify-between shadow-2xl hover:-translate-y-2 transition-all duration-300 relative group product-motion border-4 border-white"><div class="absolute top-4 right-4 bg-brand-berry text-white font-black text-[11px] px-3 py-1 rounded-full uppercase">مسحوق عصير</div><div class="h-64 rounded-2xl bg-gradient-to-b from-[#FFEbee] to-[#FFCDD2] flex items-center justify-center p-4 relative overflow-hidden my-4"><div class="product-media-shine"></div><img alt="مسحوق عصير الفراولة فيرتيكا" class="h-56 w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAAxDtifbO3PAmnKFb7Jj5PqDV6Csrup6HDE_26_fbJXL-qd7897z39e8MmfG5CDOSSdZ1k0v_MvJUfiFOs41IqKHRtIQQ2u3X-Rn1ZquwRXNR3nIbeT231EPrVPTBIRys0Pxok1TEWa4LQEN684a1cX9F19CsmV6kfz95l_z27m-NYvcj_fgmCWF_-cBDuNImt2VyLh0IeyJn72N2hTwKxXNtRES0_t_COZTwXwY__o7qDzkpTKBde"/></div><div><span class="text-xs font-black text-brand-berry uppercase tracking-wider">علبة عائلية 12 ظرف × 1 لتر</span><h4 class="text-2xl font-black text-neutral-900 mt-1 mb-2">مسحوق الفراولة المنعش</h4><p class="text-xs font-semibold text-neutral-600 leading-relaxed mb-6">مذاق الفراولة الطبيعية الغنية بفيتامين C، سريع الذوبان والتحضير ليمنح عائلتك انتعاشاً استثنائياً.</p></div><a class="w-full py-3 rounded-full bg-neutral-900 hover:bg-brand-berry text-white font-black text-sm text-center transition-colors shadow-md" href="#contact">عرض المواصفات</a></div>
+<!-- Product 3: Cappuccino Classic -->
+<div class="bg-white rounded-[32px] p-6 text-neutral-900 flex flex-col justify-between shadow-2xl hover:-translate-y-2 transition-all duration-300 relative group product-motion border-4 border-white">
+<div class="absolute top-4 right-4 bg-brand-espresso text-white font-black text-[11px] px-3 py-1 rounded-full uppercase">
+              ساخن · كافيه
+            </div>
+<div class="h-64 rounded-2xl bg-gradient-to-b from-[#EFEBE9] to-[#D7CCC8] flex items-center justify-center p-4 relative overflow-hidden my-4"><div class="product-media-shine"></div><img alt="مجموعة كافيه فيرتيكا كابتشينو وشوكولا" class="h-56 w-full object-contain drop-shadow-[0_10px_20px_rgba(0,0,0,0.2)] group-hover:scale-105 transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCm2epln2ZXMlYOFXFn8ws5BYRsIa-iAvS5a0dGcIPY2aL3vWsvAk7bVagoS8F3ry50GGgRNP21TDX-OgPC6_klmHSUYfK3roQAbxVV5TOUr4Y33zSzn0zQDXxmAfGQG06rore1l7sm6jhj0gZipIPankMNhWAjb2vPMcLGIsyN6-QkNMYhJFb3heSAPt8w7JjzcVqeevQ68C0V7Pt3xqZM_RnXuMSnqJcdF5AF5y32cBdqG5FlOXLX"/></div>
+<div>
+<span class="text-xs font-black text-brand-coffee uppercase tracking-wider">مغلفات فردية سريعة</span>
+<h4 class="text-2xl font-black text-neutral-900 mt-1 mb-2">كابتشينو كلاسيك</h4>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed mb-6">
+                توليفة القهوة سريعة التحضير بالحليب مع طبقة رغوة حريرية فاخرة تُحضر في ثوانٍ لمزاج راقٍ.
+              </p>
+</div>
+<a class="w-full py-3 rounded-full bg-neutral-900 hover:bg-brand-coffee text-white font-black text-sm text-center transition-colors shadow-md" href="#contact">
+              عرض المواصفات
+            </a>
+</div>
+<!-- Product 4: Vertika Latte -->
+<div class="bg-white rounded-[32px] p-6 text-neutral-900 flex flex-col justify-between shadow-2xl hover:-translate-y-2 transition-all duration-300 relative group product-motion border-4 border-white">
+<div class="absolute top-4 right-4 bg-[#795548] text-white font-black text-[11px] px-3 py-1 rounded-full uppercase">
+              ساخن · كافيه
+            </div>
+<div class="h-64 rounded-2xl bg-gradient-to-b from-[#F5F5F5] to-[#E0E0E0] flex items-center justify-center p-4 relative overflow-hidden my-4"><div class="product-media-shine"></div><img alt="فيرتيكا كافيه لاتيه سريع التحضير" class="h-56 w-full object-contain -rotate-45 group-hover:rotate-0 drop-shadow-[0_10px_20px_rgba(0,0,0,0.25)] transition-transform duration-300" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDr_0VyWnlZRLkaDXwLvP-mM9mj6tAWUHfKHgZX3uB5PPDoUAA0ouaadkGkfRxLHGkKcMhAWHdZ-7dz9_XHM9hiixk04m1ibIPK4XYs4K6O4Gk5YJ964gWo39WzOn0akNeZ3vwy9bMbqMGivpTz5uni3hoxC3JwMwkwjkh-0D3YwUrLG9sC0rQErmSeIYNDkW_20Bs0JwvMKh3hSWJRxY0gkz-CoiT1WNSr5iwCP7Moeja3dDVa64S3"/></div>
+<div>
+<span class="text-xs font-black text-[#6D4C41] uppercase tracking-wider">مغلفات فردية سريعة</span>
+<h4 class="text-2xl font-black text-neutral-900 mt-1 mb-2">فيرتيكا كافيه لاتيه</h4>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed mb-6">
+                مزيج ناعم يجمع حلاوة الحليب الصافي مع نفحات البن المحمص المتوازنة لدفء وأصالة كل صباح ومساء.
+              </p>
+</div>
+<a class="w-full py-3 rounded-full bg-neutral-900 hover:bg-[#6D4C41] text-white font-black text-sm text-center transition-colors shadow-md" href="#contact">
+              عرض المواصفات
+            </a>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 04. IT STARTS FROM THE INSIDE (Sayian Magenta/Pink Quality Section) ==================== -->
+<section class="bg-[#E94B8B] text-white py-20 lg:py-28 relative overflow-hidden" id="inside-vertika">
+<!-- Bubbles pattern -->
+<div class="absolute inset-0 bubble-pattern opacity-25 pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<!-- Circular Cutout Visual (Sayian style) -->
+<div class="lg:col-span-5 flex justify-center">
+<div class="relative w-72 sm:w-88 aspect-square rounded-full border-8 border-white shadow-2xl overflow-hidden bg-gradient-to-tr from-brand-darkGreen to-brand-green p-4 flex items-center justify-center text-center">
+<div class="text-white p-6">
+<span class="material-symbols-outlined text-6xl text-brand-lime mb-2">verified</span>
+<h3 class="text-3xl font-black mb-2">النقاء والمصداقية</h3>
+<p class="text-xs sm:text-sm font-bold text-pink-100 leading-relaxed">
+                  "المصداقية وثقة الزبائن هي القاعدة الأساسية لدعم جهودنا وبناء ثقافتنا المؤسساتية الراسخة"
+                </p>
+<div class="mt-4 inline-block bg-white text-brand-darkGreen font-black text-xs px-4 py-1.5 rounded-full">
+                  إدارة فيرتيكا دمشق &amp; دبي
+                </div>
+</div>
+</div>
+</div>
+<!-- Content and 3 Spec Badges -->
+<div class="lg:col-span-7 flex flex-col items-start text-right">
+<span class="bg-white/20 text-white font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-4 backdrop-blur-sm">
+              يبدأ من الداخل · IT STARTS FROM THE INSIDE
+            </span>
+<h2 class="text-4xl sm:text-5xl lg:text-6xl font-black uppercase tracking-tight leading-tight mb-6">
+              الجودة والنكهة <br/>كُـلٌّ لا يتجزأ!
+            </h2>
+<p class="text-lg font-bold text-pink-100 leading-relaxed mb-8 max-w-xl">
+              عملنا كشركة تسير بخطوات واثقة نحو النمو والانتشار، يفرض علينا اعتماد مبادئ توجيهية تبلور أعمالنا ونشاطاتنا وتجعلها قادرة على إظهار الصفات المميزة التي يتمتع بها منتجنا.
+            </p>
+<!-- 3 Sayian Characteristic Pill Icons -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 w-full">
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-white text-[#E94B8B] flex items-center justify-center mb-3 shadow-md">
+<span class="text-2xl font-black">0%</span>
+</div>
+<h4 class="font-black text-base text-white">خالٍ من الإضافات الضارة</h4>
+<p class="text-xs text-pink-100 font-semibold mt-1">تركيبات مدروسة وموثوقة صحياً 100%</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-white text-[#E94B8B] flex items-center justify-center mb-3 shadow-md">
+<span class="material-symbols-outlined text-3xl">biotech</span>
+</div>
+<h4 class="font-black text-base text-white">فحص مخبري دوري</h4>
+<p class="text-xs text-pink-100 font-semibold mt-1">مطابقة معايير السلامة الغذائية العالمية</p>
+</div>
+<div class="bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/20 text-center flex flex-col items-center">
+<div class="w-14 h-14 rounded-full bg-white text-[#E94B8B] flex items-center justify-center mb-3 shadow-md">
+<span class="material-symbols-outlined text-3xl">all_inclusive</span>
+</div>
+<h4 class="font-black text-base text-white">ثبات الطعم والرغوة</h4>
+<p class="text-xs text-pink-100 font-semibold mt-1">تقنيات تعبئة محكمة تحفظ عبق المذاق</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Sayian Quote Callout Ribbon -->
+<div class="mt-16 pt-12 border-t border-white/20 text-center">
+<span class="material-symbols-outlined text-4xl text-white/70 mb-2">format_quote</span>
+<p class="text-2xl sm:text-3xl font-black text-white max-w-4xl mx-auto leading-snug">
+            "حقاً، إنه لأمر مدهش كيف نجمع كل هذا الانتعاش والمذاق الساحر في كل عبوة وظرف!"
+          </p>
+<div class="flex items-center justify-center gap-8 mt-6 text-sm font-bold text-pink-100">
+<span>دمشق · المقر الرئيسي</span>
+<span>•</span>
+<span>دبي · العمليات والتوزيع</span>
+<span>•</span>
+<span>وكلاء الشرق الأوسط</span>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 05. BRAND STORY & CORPORATE IDENTITY ==================== -->
+<section class="bg-[#FFFDF9] py-20 lg:py-28 relative" id="about-vertika">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-6 flex flex-col items-start text-right">
+<span class="bg-brand-softMint text-brand-darkGreen font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3 border border-brand-green/20">
+              هويتنا ورسالتنا
+            </span>
+<h2 class="text-4xl sm:text-5xl font-black text-neutral-900 tracking-tight leading-tight mb-6">
+              الاسم التجاري لمصدر الانتعاش، التغذية المثالية، ومتعة المذاق الساحر
+            </h2>
+<p class="text-base sm:text-lg text-neutral-700 font-bold leading-relaxed mb-6">
+              نتطلع في شركة فيرتيكا بأن نكون من أفضل الشركات المنتجة لمساحيق المشروبات الساخنة والباردة في الشرق الأوسط. ومن خلال تواجدنا الفاعل وسعينا المستمر لإرضاء جميع الأذواق، نرسخ شراكاتنا مع المستهلكين وقطاع التوزيع الإقليمي.
+            </p>
+<p class="text-sm font-semibold text-neutral-600 leading-relaxed mb-8">
+              يشكل رضا الزبائن بالنسبة لنا الدعم الحقيقي الذي يمنحنا مزيداً من القدرة على التطور والإبداع، والقوة على إثبات أنفسنا والمنافسة من خلال أفضل المنتجات على الإطلاق.
+            </p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full bg-brand-green text-white font-black text-xl flex items-center justify-center shadow-md">
+                V
+              </div>
+<div>
+<span class="block font-black text-neutral-900 text-base">شركة فيرتيكا للمشروبات والمساحيق</span>
+<span class="block text-xs font-bold text-neutral-500">صناعة محلية ... نكهة عالمية</span>
+</div>
+</div>
+</div>
+<!-- Production / Quality Image Showcase -->
+<div class="lg:col-span-6">
+<div class="relative rounded-[36px] overflow-hidden shadow-2xl border-4 border-white bg-neutral-100">
+<img class="w-full h-[420px] object-cover" data-alt="Modern sanitary beverage manufacturing and testing plant with stainless steel equipment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJzRj_6-OS9Stg9Hdi9kmTK_allg0QqAoz1DbSGeMICPwR5bUweGXTpReKJ5NuJ-WST5UdzigbxOabeUwOdO0kxl3WQFThJ82jLKnQ3ETNHYHYU15W7WyVX07M8yNt7qTTqrNPozrQeRhSQAQOmybpd4hNJNGR1zg5YlMRVsEvI2LmLLCaUdrnNLO35T4o5-lGGq3oUbj9zXj1O4A5JLY7MLJkv4H3RaSN4eqC6Vniyxwslnjsj9Cf"/>
+<!-- Floating Overlay Badge -->
+<div class="absolute bottom-6 right-6 left-6 bg-white/95 backdrop-blur-md p-5 rounded-2xl border border-black/5 shadow-lg">
+<div class="flex items-center justify-between">
+<div>
+<span class="text-xs font-black text-brand-green uppercase tracking-wider block">خطوط الإنتاج والتعبئة</span>
+<h4 class="text-lg font-black text-neutral-900">أحدث تقنيات المزج الآلي والتعبئة المحكمة</h4>
+</div>
+<div class="w-10 h-10 rounded-full bg-brand-lime text-brand-darkGreen flex items-center justify-center font-bold">
+<span class="material-symbols-outlined text-[20px]">precision_manufacturing</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 06. VALUES SECTION (قيم تقود كل قطرة) ==================== -->
+<section class="bg-[#F2F7EF] py-20 lg:py-28 relative" id="values">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="bg-brand-green text-white font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full inline-block mb-3">
+            ركائزنا الثابتة
+          </span>
+<h2 class="text-4xl sm:text-5xl font-black text-neutral-900 tracking-tight">
+            قيم تقود كل قطرة ومسحوق ننتجه
+          </h2>
+<p class="text-base text-neutral-600 font-bold mt-3">
+            مبادئنا التوجيهية تبلور أعمالنا ونشاطاتنا وتجعلها قادرة على إظهار الصفات المميزة لعلامة فيرتيكا.
+          </p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Value 1 -->
+<div class="bg-white rounded-[28px] p-7 shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-brand-green/10 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-brand-softMint text-brand-green flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">verified_user</span>
+</div>
+<h3 class="text-xl font-black text-neutral-900 mb-2">المصداقية وثقة الزبائن</h3>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed">
+                القاعدة الأساسية لدعم جهودنا وتحقيق طموحاتنا في الوصول إلى أصحاب الذوق الرفيع وبناء علاقات راسخة مع المستهلكين.
+              </p>
+</div>
+<div class="pt-6 mt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-black text-brand-green">
+<span>الأولوية القصوى</span>
+<span class="material-symbols-outlined text-sm">star</span>
+</div>
+</div>
+<!-- Value 2 -->
+<div class="bg-white rounded-[28px] p-7 shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-brand-citrus/20 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-[#FFF8E7] text-brand-citrus flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">workspace_premium</span>
+</div>
+<h3 class="text-xl font-black text-neutral-900 mb-2">الجودة والنكهة معاً</h3>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed">
+                لا نساوم بين المذاق الغني والمعايير الصحية؛ كل منتج يحمل توازناً دقيقاً يرضي الحواس ويوفر القيمة الغذائية المطلوبة.
+              </p>
+</div>
+<div class="pt-6 mt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-black text-brand-mango">
+<span>معيار التصنيع</span>
+<span class="material-symbols-outlined text-sm">verified</span>
+</div>
+</div>
+<!-- Value 3 -->
+<div class="bg-white rounded-[28px] p-7 shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-blue-500/10 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">lightbulb</span>
+</div>
+<h3 class="text-xl font-black text-neutral-900 mb-2">التطوير والابتكار المستمر</h3>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed">
+                بذل الجهود الحثيثة للوصول إلى استراتيجيات جديدة قادرة على تحسين المنتجات والخدمات ومواكبة تطلعات الجيل الجديد.
+              </p>
+</div>
+<div class="pt-6 mt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-black text-blue-600">
+<span>استشراف الغد</span>
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+</div>
+<!-- Value 4 -->
+<div class="bg-white rounded-[28px] p-7 shadow-sm hover:shadow-xl transition-all duration-300 border-2 border-neutral-200 flex flex-col justify-between">
+<div>
+<div class="w-14 h-14 rounded-2xl bg-neutral-100 text-neutral-700 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl">handshake</span>
+</div>
+<h3 class="text-xl font-black text-neutral-900 mb-2">المنافسة النزيهة والأمانة</h3>
+<p class="text-xs font-semibold text-neutral-600 leading-relaxed">
+                تقديرنا واحترامنا للسوق والعملاء يدفعنا لاعتماد الصدق المطلق في مواصفات منتجاتنا والتزاماتنا مع شركاء التوزيع.
+              </p>
+</div>
+<div class="pt-6 mt-4 border-t border-neutral-100 flex items-center justify-between text-xs font-black text-neutral-700">
+<span>مبدأ مؤسسي</span>
+<span class="material-symbols-outlined text-sm">shield</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ==================== 07. REGIONAL DISTRIBUTION & CONTACT ==================== -->
+<section class="bg-white py-20 lg:py-28 relative" id="contact">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+<div class="text-center max-w-2xl mx-auto mb-16">
+<span class="bg-brand-lime text-brand-darkGreen font-black text-xs uppercase tracking-widest px-4 py-1.5 rounded-full inline-block mb-3">
+            الشراكات والتوزيع الإقليمي
+          </span>
+<h2 class="text-4xl sm:text-5xl font-black text-neutral-900 tracking-tight">
+            نرحب بالوكلاء والموزعين وشركاء النجاح
+          </h2>
+<p class="text-base text-neutral-600 font-bold mt-3">
+            تواصل مباشرة مع مكاتبنا الإقليمية في دمشق ودبي للاستفسار عن منتجاتنا أو لبدء شراكة توريد وتوزيع جديدة.
+          </p>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+<!-- Office Info Cards -->
+<div class="lg:col-span-5 flex flex-col gap-6">
+<!-- Dubai Hub -->
+<div class="bg-[#F9FAF8] rounded-[28px] p-7 border-2 border-brand-green/20 relative overflow-hidden group hover:border-brand-green transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-2xl bg-brand-green text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">location_city</span>
+</div>
+<div>
+<span class="text-xs font-black text-brand-green uppercase">مركز العمليات الإقليمي</span>
+<h4 class="text-xl font-black text-neutral-900">الإمارات العربية المتحدة — دبي</h4>
+</div>
+</div>
+<p class="text-xs font-semibold text-neutral-600 mb-4">
+                إدارة العمليات التجارية والخدمات اللوجستية وتوزيع منتجات فيرتيكا في الخليج والشرق الأوسط.
+              </p>
+<a class="inline-flex items-center gap-2 text-brand-darkGreen font-black text-lg bg-brand-softMint px-4 py-2 rounded-full dir-ltr" href="tel:+97145576933">
+<span class="material-symbols-outlined text-brand-green text-base">call</span>
+<span dir="ltr">+971 4 557 6933</span>
+</a>
+</div>
+<!-- Damascus Headquarters -->
+<div class="bg-[#F9FAF8] rounded-[28px] p-7 border-2 border-brand-green/20 relative overflow-hidden group hover:border-brand-green transition-colors">
+<div class="flex items-center gap-4 mb-3">
+<div class="w-12 h-12 rounded-2xl bg-brand-darkGreen text-white flex items-center justify-center">
+<span class="material-symbols-outlined text-2xl">factory</span>
+</div>
+<div>
+<span class="text-xs font-black text-brand-green uppercase">المقر الرئيسي والتصنيع</span>
+<h4 class="text-xl font-black text-neutral-900">الجمهورية العربية السورية — دمشق</h4>
+</div>
+</div>
+<p class="text-xs font-semibold text-neutral-600 mb-4">
+                المقر العام للشركة، وخطوط الإنتاج، والرقابة المخبرية، ومستودعات التوريد الأساسية.
+              </p>
+<a class="inline-flex items-center gap-2 text-brand-darkGreen font-black text-lg bg-brand-softMint px-4 py-2 rounded-full dir-ltr" href="tel:+963943004401">
+<span class="material-symbols-outlined text-brand-green text-base">call</span>
+<span dir="ltr">+963 943004401</span>
+</a>
+</div>
+<!-- Working Hours Pill -->
+<div class="bg-brand-softMint rounded-2xl p-4 flex items-center gap-4 text-brand-darkGreen border border-brand-green/20">
+<span class="material-symbols-outlined text-3xl text-brand-green">schedule</span>
+<div>
+<span class="block font-black text-sm">ساعات العمل والاستفسارات التجارية</span>
+<span class="block text-xs font-bold text-neutral-600">من الأحد إلى الخميس: 9:00 صباحاً – 5:00 مساءً</span>
+</div>
+</div>
+</div>
+<!-- Contact / Inquiry Form -->
+<div class="lg:col-span-7">
+<div class="bg-[#F8FAF7] rounded-[32px] p-8 sm:p-10 border-2 border-black/5 shadow-sm">
+<h3 class="text-2xl font-black text-neutral-900 mb-2">أرسل استفسارك التجاري</h3>
+<p class="text-xs font-bold text-neutral-500 mb-6">يرجى تعبئة النموذج وسيقوم فريق المبيعات والتوزيع بالتواصل معكم في أقرب وقت.</p>
+<form class="space-y-4" id="vertika-contact-form">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-black text-neutral-700 mb-1.5">الاسم / اسم الشركة</label>
+<input class="w-full px-4 py-3 rounded-xl border border-black/10 focus:border-brand-green focus:ring-brand-green font-bold text-sm" placeholder="مثال: شركة التوزيع الدولية" required="" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-black text-neutral-700 mb-1.5">البريد الإلكتروني</label>
+<input class="w-full px-4 py-3 rounded-xl border border-black/10 focus:border-brand-green focus:ring-brand-green font-bold text-sm" placeholder="info@company.com" required="" type="email"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-black text-neutral-700 mb-1.5">رقم الهاتف / واتساب</label>
+<input class="w-full px-4 py-3 rounded-xl border border-black/10 focus:border-brand-green focus:ring-brand-green font-bold text-sm text-right" dir="ltr" placeholder="+971..." required="" type="tel"/>
+</div>
+<div>
+<label class="block text-xs font-black text-neutral-700 mb-1.5">نوع الطلب</label>
+<select class="w-full px-4 py-3 rounded-xl border border-black/10 focus:border-brand-green focus:ring-brand-green font-bold text-sm bg-white">
+<option>طلب وكالة توزيع معتمدة</option>
+<option>استيراد وتصدير كميات تجارية</option>
+<option>استفسار عن المشروبات الباردة (فلوت ومساحيق)</option>
+<option>استفسار عن المشروبات الساخنة (كافيه فيرتيكا)</option>
+<option>ملاحظات واستفسار عام</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-black text-neutral-700 mb-1.5">تفاصيل الرسالة</label>
+<textarea class="w-full px-4 py-3 rounded-xl border border-black/10 focus:border-brand-green focus:ring-brand-green font-bold text-sm" placeholder="يرجى ذكر الدولة، السوق المستهدف، والكميات المقترحة..." required="" rows="4"></textarea>
+</div>
+<button class="w-full sm:w-auto px-10 py-4 bg-brand-green hover:bg-brand-darkGreen text-white font-black text-base rounded-full shadow-[0_4px_0_#005a2b] active:translate-y-1 active:shadow-none transition-all flex items-center justify-center gap-2" type="submit">
+<span>إرسال الاستفسار</span>
+<span class="material-symbols-outlined text-[20px] rtl:rotate-180">send</span>
+</button>
+</form>
+<div class="hidden mt-4 p-4 rounded-xl bg-brand-lime text-brand-darkGreen font-black text-sm flex items-center gap-2" id="form-feedback">
+<span class="material-symbols-outlined">check_circle</span>
+<span>تم إرسال طلبكم بنجاح! سيتواصل معكم ممثل فيرتيكا الإقليمي قريباً.</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- ==================== 08. FOOTER (Sayian Bold FMCG Footer) ==================== -->
+<footer class="bg-brand-darkGreen text-white pt-16 pb-12 relative overflow-hidden">
+<!-- Bubble glow background -->
+<div class="absolute -bottom-10 right-1/4 w-80 h-80 rounded-full bg-brand-lime/10 blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+<!-- Top Brand Statement -->
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-12 border-b border-white/10">
+<div class="flex items-center gap-4">
+<div class="h-14 px-4 bg-white rounded-2xl flex items-center justify-center shadow-md">
+<img alt="Vertika Logo" class="h-9 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9lKSp9sYvXtGzGWRlXSU9mvdjxcIfnnAoqvm_0Pi5fKQrM8c9mcrHcC6pkU-TW5sq_4LsGK8tp3Vp8X52c-q1ERr07oSbUo4EU6YA1efkAjaak2qoCZ4h9e6KKXSmT7WmuPpFnLuoso00lvYldziTH_tTFOhNNljaRjQJXUVN3EvkWin7PGcikQ9CvgwJRrSEGkbDuOeUniV11WaueTwQqEWjJSIc1SF5UtTi6yHnyrYzYug9h2ObRylXUEgc2xqeeg"/>
+</div>
+<div>
+<h3 class="text-3xl font-black tracking-tight">VERTIKA</h3>
+<span class="text-xs font-black text-brand-lime uppercase tracking-wider">صناعة محلية ... نكهة عالمية</span>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">مشروبات باردة</span>
+<span class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">مشروبات ساخنة</span>
+<span class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">فيتامين C</span>
+<span class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-emerald-200">جوافة فلوت</span>
+</div>
+</div>
+<!-- Links & Branches -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 py-12 border-b border-white/10 text-sm">
+<div>
+<h4 class="font-black text-base text-brand-lime mb-4">عن فيرتيكا</h4>
+<p class="text-xs text-emerald-100 font-semibold leading-relaxed">
+            مصدراً للإنتعاش، التغذية المثالية، ومتعة المذاق الساحر جيلاً بعد جيل. نبتكر تجارب استثنائية في عالم المشروبات تجمع بين الجودة العالمية والهوية الأصيلة.
+          </p>
+</div>
+<div>
+<h4 class="font-black text-base text-brand-lime mb-4">روابط سريعة</h4>
+<ul class="space-y-2 text-xs font-bold text-emerald-100">
+<li><a class="hover:text-white transition-colors" href="#hero">الرئيسية</a></li>
+<li><a class="hover:text-white transition-colors" href="#about-vertika">هويتنا ورسالتنا</a></li>
+<li><a class="hover:text-white transition-colors" href="#flavors">تشكيلة المشروبات الباردة والساخنة</a></li>
+<li><a class="hover:text-white transition-colors" href="#inside-vertika">معايير التصنيع والجودة</a></li>
+<li><a class="hover:text-white transition-colors" href="#values">قيمنا ومهمتنا</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-black text-base text-brand-lime mb-4">تشكيلة المنتجات</h4>
+<ul class="space-y-2 text-xs font-bold text-emerald-100">
+<li>مشروب جوافة فلوت مع قطع الفاكهة</li>
+<li>مسحوق شراب المانجو (12 ظرف × 1 لتر)</li>
+<li>كافيه فيرتيكا كابتشينو كلاسيك</li>
+<li>كافيه فيرتيكا لاتيه سريع التحضير</li>
+</ul>
+</div>
+<div>
+<h4 class="font-black text-base text-brand-lime mb-4">التواصل والتوريد</h4>
+<ul class="space-y-3 text-xs font-bold text-emerald-100">
+<li class="flex items-center gap-2">
+<span class="text-brand-lime font-black">دمشق:</span>
+<span dir="ltr">+963 943004401</span>
+</li>
+<li class="flex items-center gap-2">
+<span class="text-brand-lime font-black">دبي:</span>
+<span dir="ltr">+971 4 557 6933</span>
+</li>
+<li class="text-emerald-200 text-[11px] pt-1">
+              المكاتب الإقليمية وخطوط الإنتاج المعتمدة
+            </li>
+</ul>
+</div>
+</div>
+<!-- Copyright Bar -->
+<div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-bold text-emerald-200">
+<p>© فيرتيكا VERTIKA — صناعة محلية ... نكهة عالمية. جميع الحقوق محفوظة.</p>
+<span class="text-[11px] uppercase tracking-widest text-brand-lime">Damascus &amp; Dubai Regional Offices</span>
+</div>
+</div>
+</footer>
+<!-- Mobile Drawer JS -->
+<script>
+(() => {
+  const button = document.getElementById('mobile-menu-button');
+  const close = document.getElementById('mobile-menu-close');
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('mobile-drawer-overlay');
+  const icon = document.getElementById('mobile-menu-icon');
+  const links = document.querySelectorAll('.mobile-drawer-link');
+
+  if (!button || !close || !drawer || !overlay) return;
+
+  const setDrawer = (open) => {
+    drawer.classList.toggle('is-open', open);
+    overlay.classList.toggle('is-open', open);
+    document.body.classList.toggle('drawer-open', open);
+    button.setAttribute('aria-expanded', String(open));
+    drawer.setAttribute('aria-hidden', String(!open));
+    overlay.setAttribute('aria-hidden', String(!open));
+    if (icon) icon.textContent = open ? 'close' : 'menu';
+  };
+
+  button.addEventListener('click', () => setDrawer(true));
+  close.addEventListener('click', () => setDrawer(false));
+  overlay.addEventListener('click', () => setDrawer(false));
+
+  links.forEach(link => link.addEventListener('click', () => setDrawer(false)));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setDrawer(false);
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth >= 1024) setDrawer(false);
+  });
+})();
+</script>
+
+<!-- VERTIKA Motion Engine -->
+
+<script>
+/* =========================================================
+   VERTIKA MOTION ENGINE
+   Scroll-triggered reveals, staggered products, hero parallax
+   ========================================================= */
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sections = document.querySelectorAll('main > section');
+
+  sections.forEach((section) => {
+    const candidates = section.querySelectorAll(
+      'h1, h2, h3, h4, p, .inline-flex, section > div > div > div, a, img'
+    );
+    let index = 0;
+    candidates.forEach((el) => {
+      if (
+        el.closest('.product-motion') ||
+        el.classList.contains('sunburst-rays') ||
+        el.classList.contains('bubble-pattern') ||
+        el.classList.contains('product-media-shine') ||
+        el.closest('footer')
+      ) return;
+      if (el.dataset.reveal === undefined) {
+        el.dataset.reveal = 'up';
+        el.style.setProperty('--reveal-delay', `${Math.min(index * 55, 330)}ms`);
+        index++;
+      }
+    });
+  });
+
+  const hero = document.getElementById('hero');
+  if (hero) {
+    const heroItems = hero.querySelectorAll(
+      'h1, .lg\\:col-span-7 > p, .lg\\:col-span-7 > .flex.flex-wrap, .lg\\:col-span-7 > .grid'
+    );
+    heroItems.forEach((el, i) => {
+      el.dataset.reveal = 'up';
+      el.style.setProperty('--reveal-delay', `${100 + i * 120}ms`);
+    });
+  }
+
+  const revealItems = document.querySelectorAll('[data-reveal], .product-motion');
+
+  if (reduceMotion) {
+    revealItems.forEach(el => el.classList.add('is-visible'));
+  } else {
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+    revealItems.forEach(el => observer.observe(el));
+    document.querySelectorAll('#flavors .product-motion').forEach((card, i) => {
+      card.style.setProperty('--product-delay', `${i * 100}ms`);
+    });
+  }
+
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+    document.querySelectorAll('#flavors .product-motion, #about-vertika img').forEach(card => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        if (card.classList.contains('product-motion')) {
+          card.style.transform =
+            `translate3d(0,-14px,0) scale(1.015) rotateX(${y * -3}deg) rotateY(${x * 4}deg)`;
+        } else {
+          card.style.transform =
+            `perspective(900px) rotateX(${y * -2}deg) rotateY(${x * 3}deg) scale(1.01)`;
+        }
+      });
+      card.addEventListener('pointerleave', () => { card.style.transform = ''; });
+    });
+  }
+
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches && hero) {
+    const heroGlow = hero.querySelector('.lg\\:col-span-5 > .absolute');
+    hero.addEventListener('pointermove', (e) => {
+      const rect = hero.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      if (heroGlow) heroGlow.style.transform = `translate(${x * 18}px, ${y * 18}px)`;
+    });
+    hero.addEventListener('pointerleave', () => {
+      if (heroGlow) heroGlow.style.transform = '';
+    });
+  }
+
+  const navLinks = [...document.querySelectorAll('header nav a[href^="#"]')];
+  const navSections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if (!reduceMotion && navSections.length) {
+    const navObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          link.classList.remove('bg-brand-green', 'text-white', 'shadow-sm');
+          link.classList.add('text-neutral-700');
+        });
+        const active = navLinks.find(a => a.getAttribute('href') === '#' + entry.target.id);
+        if (active) {
+          active.classList.add('bg-brand-green', 'text-white', 'shadow-sm');
+          active.classList.remove('text-neutral-700');
+        }
+      });
+    }, { threshold: 0.45, rootMargin: '-20% 0px -45% 0px' });
+    navSections.forEach(s => navObserver.observe(s));
+  }
+})();
+</script>
+
+<!-- Micro-interaction JS -->
+<script>
+    const form = document.getElementById('vertika-contact-form');
+    const feedback = document.getElementById('form-feedback');
+    if (form) {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        feedback.classList.remove('hidden');
+        form.reset();
+        setTimeout(() => {
+          feedback.classList.add('hidden');
+        }, 6000);
+      });
+    }
+  </script>
+</body></html>
